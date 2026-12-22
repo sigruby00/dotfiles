@@ -1,6 +1,9 @@
 # dotfiles
 
-GNU Stow로 Zsh, tmux, Neovim을 연결합니다. macOS에서만 AeroSpace 설정을 연결합니다.
+GNU Stow로 Zsh, tmux, Neovim을 연결합니다. macOS에서만 AeroSpace와 Kitty 설정을 연결합니다.
+Kitty는 두 프로필 모두에서 `~/.config/kitty`를 저장소의 `.config/kitty`에 연결합니다.
+기본 테마는 Vague입니다. 기존 Kitty 설정이 있으면 `./run_stow.sh --backup`으로 먼저 백업하고 연결하세요.
+
 현재 Mac과의 호환성을 위해 `.config/nvim`, `.config/aerospace`, `~/theme.tmux` 경로를 유지합니다.
 
 ## 처음 설치하기
@@ -40,7 +43,7 @@ cd ~/dotfiles
 - full은 Node.js, Python과 NVM도 준비합니다. Mac에서는 컴파일 도구가 필요할 수 있습니다.
   Neovim 첫 실행 시 lazy.nvim과 Mason이 추가 도구를 내려받습니다. 배포판의 Neovim이 오래됐거나
   ARM용 언어 서버가 없으면 minimal을 사용하거나 필요한 도구를 별도로 설치하세요.
-- AeroSpace 앱, Ruby, TeX, Zathura, Nerd Font, Copilot 인증은 필요할 때 따로 준비하세요.
+- AeroSpace와 Kitty 앱, Ruby, TeX, Zathura, Nerd Font, Copilot 인증은 필요할 때 따로 준비하세요.
 - 다른 Linux 배포판에서는 공통 패키지와 필요한 플러그인을 직접 설치한 뒤 `./run_stow.sh`를 사용하세요.
 - 기기별 Zsh 설정은 `~/.zshrc.local`에 둡니다. 공통 설정은 `scripts/zsh/`에서 관리합니다.
 - `--dry-run`은 예정된 명령을 출력합니다. 패키지 설치 성공 여부까지 검증하지는 않습니다.

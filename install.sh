@@ -38,9 +38,9 @@ targets=(.zshrc .tmux.conf theme.tmux .config/nvim)
 sources=(zsh/.zshrc tmux/.tmux.conf tmux/theme.tmux .config/nvim)
 ignore='^(?!nvim$).*'
 if [[ "$os" = Darwin ]]; then
-  targets+=(.config/aerospace)
-  sources+=(.config/aerospace)
-  ignore='^(?!(nvim|aerospace)$).*'
+  targets+=(.config/aerospace .config/kitty)
+  sources+=(.config/aerospace .config/kitty)
+  ignore='^(?!(nvim|aerospace|kitty)$).*'
 fi
 conflicts=()
 for i in "${!targets[@]}"; do

@@ -17,6 +17,8 @@ for TEST_OS in Linux Darwin; do
   mkdir "$HOME"
   "$root/run_stow.sh" --dry-run
   [[ ! -e "$HOME/.config" ]]
+  mkdir -p "$HOME/.config/kitty"
+  echo local > "$HOME/.config/kitty/kitty.conf"
   echo original > "$HOME/.zshrc"
   if "$root/run_stow.sh"; then exit 1; fi
   [[ $(cat "$HOME/.zshrc") = original ]]
@@ -24,8 +26,11 @@ for TEST_OS in Linux Darwin; do
   [[ $(cat "$HOME"/.dotfiles-backups/*/.zshrc) = original ]]
   [[ ! -e "$HOME/.config/.DS_Store" ]]
   if [[ "$TEST_OS" = Linux ]]; then
+    [[ ! -L "$HOME/.config/kitty" && $(cat "$HOME/.config/kitty/kitty.conf") = local ]]
     [[ ! -L "$HOME/.config/aerospace" && $(cat "$HOME/.config/dotfiles/profile") = minimal ]]
   else
+    [[ -L "$HOME/.config/kitty" && "$HOME/.config/kitty" -ef "$root/.config/kitty" ]]
+    [[ $(cat "$HOME"/.dotfiles-backups/*/.config/kitty/kitty.conf) = local ]]
     [[ -L "$HOME/.config/aerospace" && $(cat "$HOME/.config/dotfiles/profile") = full ]]
   fi
   "$root/run_stow.sh" --minimal
