@@ -1,0 +1,8 @@
+.DS_Store
+*.bak
+*_bak*
+*.swp
+*.swo
+.claude/settings.local.json
+.env
+.zshrc.local

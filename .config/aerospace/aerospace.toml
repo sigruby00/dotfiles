@@ -193,7 +193,9 @@ backspace = ['close-all-windows-but-current', 'mode main']
 #alt-shift-l = ['join-with right', 'mode main']
 
 [workspace-to-monitor-force-assignment]
-9 = '^Built-in Retina Display$'
+# 9 = '^Built-in Retina Display$'
+D = '^Built-in Retina Display$'
+S = '^Built-in Retina Display$'
 #9 = '^FlipAction14$'
 
 
@@ -239,9 +241,9 @@ run = "layout floating"
 if.app-id = 'com.cisco.anyconnect'
 run = "layout floating"
 
-[[on-window-detected]]
-if.app-id = 'com.apple.terminal'
-run = "layout floating"
+# [[on-window-detected]]
+# if.app-id = 'com.apple.terminal'
+# run = "layout floating"
 
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
