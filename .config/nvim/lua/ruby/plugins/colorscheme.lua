@@ -8,15 +8,7 @@ return {
   { "Skardyy/makurai-nvim" },
   { "ellisonleao/gruvbox.nvim" },
   { "jnurmine/Zenburn" },
-  -- { "RRethy/base16-nvim" },
-  {
-    "RRethy/base16-nvim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.cmd("colorscheme base16-black-metal-gorgoroth")
-    end,
-  },
+  { "RRethy/base16-nvim" },
   {
     "sainnhe/gruvbox-material",
     config = function()
@@ -38,12 +30,12 @@ return {
   },
   {
     "vague2k/vague.nvim",
+    lazy = false,
+    priority = 1000,
     config = function()
       require("vague").setup({
         -- optional configuration here
         -- transparent = true,
-        lazy = false,
-        priority = 1000,
         style = {
           -- "none" is the same thing as default. But "italic" and "bold" are also valid options
           boolean = "none",
@@ -83,6 +75,7 @@ return {
           -- type = "#dcaed7",
         },
       })
+      vim.cmd("colorscheme vague")
     end,
   },
 }

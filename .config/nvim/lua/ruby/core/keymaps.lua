@@ -31,3 +31,13 @@ keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer
 -- init.lua or keymap 설정 파일에 추가
 vim.keymap.set("n", "<D-S-[>", ":bprevious<CR>", { noremap = true, silent = true, desc = "Previous buffer" })
 vim.keymap.set("n", "<D-S-]>", ":bnext<CR>", { noremap = true, silent = true, desc = "Next buffer" })
+
+-- Kitty uses these keys for Cmd+Shift+[ and ] without injecting Ex commands.
+if vim.env.KITTY_WINDOW_ID then
+  if not vim.env.TMUX then
+    vim.opt.titlestring = "NVIM: %t"
+    vim.opt.title = true
+  end
+  keymap.set({ "n", "i", "v" }, "<C-PageUp>", "<Esc><Cmd>bprevious<CR>", { desc = "Previous buffer" })
+  keymap.set({ "n", "i", "v" }, "<C-PageDown>", "<Esc><Cmd>bnext<CR>", { desc = "Next buffer" })
+end
