@@ -5,7 +5,7 @@ source "$_dotfiles_zsh/plugins.zsh"
 source "$_dotfiles_zsh/aliases.zsh"
 unset _dotfiles_zsh
 
-PROMPT='%n@%F{cyan}%~%f$ '
+PROMPT='%n@%m:%F{cyan}%~%f$ '
 bindkey -v
 if [[ -r "$HOME/.zshrc.local" ]]; then
   source "$HOME/.zshrc.local"
